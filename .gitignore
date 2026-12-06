@@ -1,0 +1,20 @@
+# Environment files
+*.env
+env/
+venv/
+.venv
+
+# Log file
+*.log
+
+# Data files
+data/*
+
+# Extra
+DS_Store
+*.git
+.idea
+.ruff_cache
+.vscode
+notes.md
+__pycache__
