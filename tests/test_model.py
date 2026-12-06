@@ -11,7 +11,7 @@ def test_model():
     predicts with above 80% accuracy.
     """
     test_data_path = "./data/test_raw.csv"
-    model = read_model("./model/model.pkl")
+    model = read_model("./model/model.joblib")
 
     # get test data (if needed)
     if not os.path.exists(test_data_path):
