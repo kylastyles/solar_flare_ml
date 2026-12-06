@@ -11,7 +11,7 @@ NASA_key=<key value without surrounding quotation marks>
 ## Run
 Use the makefile to run the pipeline steps. 
 
-- `make all`             ***~best~*** Run the complete Machine Learning pipeline
+- `make all`             ***best*** Run the complete Machine Learning pipeline
 - `make setup`           Create virtual environment and install dependencies
 - `make raw`             Ingest raw data
 - `make data`            Perform feature engineering
