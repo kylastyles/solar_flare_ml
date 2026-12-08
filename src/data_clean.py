@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 
 try:
@@ -8,10 +10,18 @@ except ModuleNotFoundError:
 logger = get_logger(__name__)
 
 
-def clean_df(filename):
+def clean_df(input, affix_label=True):
+    flr = None
+    if isinstance(input, str) and os.path.exists(input):
+        flr = pd.read_csv(input)
+    elif isinstance(input, dict):
+        flr = pd.DataFrame(input)
+    elif isinstance(input, pd.DataFrame):
+        flr = input
+    else:
+        raise ValueError(f"Cannot interpret input: {input}")
 
-    flr = pd.read_csv(filename)
-    logger.info(f"Read in ./data/raw.csv to DataFrame of shape {flr.shape}")
+    logger.info(f"Read in {input} to DataFrame of shape {flr.shape}")
 
     # confirm all necessary columns exist
     required_cols = ["classType", "beginTime", "peakTime", "endTime", "instruments", "sourceLocation", "linkedEvents"]
@@ -47,14 +57,17 @@ def clean_df(filename):
     flr["sourceLocation_4_5"] = flr["sourceLocation"].str[4:]
     flr["sourceLocation_4_5"] = flr["sourceLocation_4_5"].map(lambda x: int(x) if x.isdigit() else 0) 
 
-    # make label column
-    flr["cme_occurred"] = flr["linkedEvents"].str.contains('CME', case=True, na=False).astype(int)
+    if affix_label:
+        # make label column
+        flr["cme_occurred"] = flr["linkedEvents"].str.contains('CME', case=True, na=False).astype(int)
 
     # drop extraneous columns
     flr = flr.drop(columns=[
         "beginTime", "catalog", "classType", "endTime", "flrID", "link", "linkedEvents", "note", 
         "peakTime", "sentNotifications", "sourceLocation", "submissionTime", "versionId"
-    ])
+        ], 
+        errors="ignore"
+    )
 
     flr = flr.fillna(0)
 

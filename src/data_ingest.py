@@ -45,7 +45,7 @@ def date_batch_gen(start_year, end_year):
         start = this_end + timedelta(days=1)
 
 
-def get_donki_raw(start_year, end_year, filename, notif_type="notifications"):
+def get_donki_batch(start_year, end_year, filename, notif_type="notifications"):
     """
     Writes a csv of all data pulled from the CCMC DONKI API 
     per the requested notification type and date range. 
@@ -78,12 +78,18 @@ def get_donki_raw(start_year, end_year, filename, notif_type="notifications"):
     df.to_csv(filename, index=False)
 
 
+def get_donki_singleton(start_date, notif_type="FLR"):
+    base_url=f"https://ccmc.gsfc.nasa.gov/DONKI-API/get/{notif_type}"
+    resp = requests.get(url=f"{base_url}?startDate={start_date}&api_key={api_key}")
+    return json_normalize(resp.json())
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("notif_type", help="The route to call for DONKI API")
     args, _ = parser.parse_known_args()
 
     logger.info(f"Beginning DONKI data ingest of {args.notif_type}...")
-    get_donki_raw(2023, 2025, "./data/raw.csv", args.notif_type)
+    get_donki_batch(2023, 2025, "./data/raw.csv", args.notif_type)
 
     logger.info(f"Completed DONKI {args.notif_type} data ingest.")

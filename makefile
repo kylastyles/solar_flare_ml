@@ -15,7 +15,7 @@ METRICS_FILE := reports/metrics.png
 # see help list when you just type `make`
 .DEFAULT_GOAL := help
 
-.PHONY: all setup raw data model test lint tidy help
+.PHONY: all setup raw data model evaluate predict test lint tidy help
 
 all: setup evaluate ## Run the complete Machine Learning pipeline
 
@@ -49,6 +49,12 @@ data: $(CLEAN_DATA) ## Perform feature engineering
 model: $(MODEL_FILE) ## Train the model on processed features
 
 evaluate: $(METRICS_FILE) ## Output model evaluation metrics
+
+predict: ## Predict CME occurances on data given as a json string
+	# False example
+	#$(BIN)/python src/model_predict.py '[{"classType":"M1.1", "beginTime":"2026-11-19T13:56Z", "peakTime":"2026-11-19T13:59Z", "endTime":"2026-11-19T14:03Z", "instruments":"GOES-P", "sourceLocation":"N13W58", "activeRegionNum": 14572.0, "linkedEvents":""}]'
+	# True example
+	$(BIN)/python src/model_predict.py '[{"classType":"C2.0", "beginTime":"2026-11-17T04:47Z", "peakTime":"2026-11-17T04:54Z", "endTime":"2026-11-17T04:57Z", "instruments":"GOES-P", "sourceLocation":"S12W61", "activeRegionNum": 14578.0, "linkedEvents":""}]'
 
 test: ## Run unit tests
 	$(BIN)/python -m pytest -vvs
