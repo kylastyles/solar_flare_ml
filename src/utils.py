@@ -1,7 +1,7 @@
-import joblib
 import logging
 import sys
 
+import joblib
 from sklearn.model_selection import train_test_split
 
 logging.basicConfig(
