@@ -1,7 +1,7 @@
 import os
 
 from src.data_clean import clean_df
-from src.data_ingest import get_donki_raw
+from src.data_ingest import get_donki_batch
 from src.utils import read_model
 
 
@@ -16,7 +16,7 @@ def test_model():
     # get test data (if needed)
     if not os.path.exists(test_data_path):
         # data from 2026 is new. Model was trained on 2023-2025 data.
-        get_donki_raw(2026, 2026, test_data_path, "FLR")
+        get_donki_batch(2026, 2026, test_data_path, "FLR")
 
     # clean the test data and shape into X and y
     clean_data = clean_df(test_data_path)
