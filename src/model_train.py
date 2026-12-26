@@ -74,7 +74,6 @@ def train_model(data_path, model_path, search_path):
         estimator = pipe,
         param_grid = param_grid,
         cv = 5,
-        # scoring = ["average_precision", "recall"], #"roc_auc", #accuracy
         scoring={"pr_auc": "average_precision", "recall": "recall"},
         refit="pr_auc", 
         n_jobs = -1,
