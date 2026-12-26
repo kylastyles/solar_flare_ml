@@ -1,5 +1,5 @@
 # Solar Flare ML
-This project attempts to answer the research question of whether or not machine learning can be used to predict whether or not a Coronal Mass Ejection (CME) may occur, given Solar Flare (FLR) notification data from the NASA CCMC DONKI-API. 
+This project attempts to answer the research question of whether or not machine learning can be used to predict that a Coronal Mass Ejection (CME) may occur, given Solar Flare (FLR) notification data from the NASA CCMC DONKI-API. 
 
 Satellites, power grids, oil and gas pipelines, radio signals, Global Positioning System (GPS) navigation, aviation, and space exploration are all systems that can be disrupted by CMEs. Implications of this analysis include the ability for those systems' owners and operators to be given advance notice of imminent incoming CME events, so they may adjust their plans accordingly. 
 
